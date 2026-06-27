@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 
 import os
 import sys
@@ -8,7 +7,7 @@ import random
 import time
 import threading
 
-# ── PACKAGE CHECKS ────────────────────────────────────────────────────────────
+
 try:
     import speech_recognition as sr
     SR_AVAILABLE = True
@@ -21,7 +20,7 @@ try:
 except ImportError:
     TTS_AVAILABLE = False
 
-# ── CONFIG ────────────────────────────────────────────────────────────────────
+
 ASSISTANT_NAME = "Jarvis"
 WAKE_WORDS     = ["jarvis", "hey jarvis", "ok jarvis"]
 
@@ -45,7 +44,7 @@ GREETINGS = [
     "Good to hear from you! What do you need?",
 ]
 
-# ── TTS ENGINE ────────────────────────────────────────────────────────────────
+
 engine = None
 
 def init_tts():
@@ -73,9 +72,9 @@ def speak(text):
             engine.say(text)
             engine.runAndWait()
         except Exception:
-            pass  # silently skip TTS errors
+            pass  
 
-# ── SPEECH RECOGNITION ────────────────────────────────────────────────────────
+
 def listen(timeout=5, phrase_limit=8):
     """Listen from microphone and return text."""
     if not SR_AVAILABLE:
@@ -107,7 +106,7 @@ def listen(timeout=5, phrase_limit=8):
     except Exception as e:
         return None, str(e)
 
-# ── COMMAND HANDLERS ──────────────────────────────────────────────────────────
+
 def handle_time():
     now = datetime.datetime.now()
     time_str = now.strftime("%I:%M %p")
@@ -159,7 +158,7 @@ def handle_open_website(site):
         webbrowser.open(f"https://www.{site}.com")
 
 def handle_reminder(text):
-    # extract time if mentioned e.g. "remind me in 5 minutes to drink water"
+    
     words = text.split()
     minutes = 1
     task = "your reminder"
@@ -267,7 +266,7 @@ def handle_command(text):
 
     return True  # continue listening
 
-# ── DISPLAY ───────────────────────────────────────────────────────────────────
+
 def print_banner():
     print()
     print(SEP)
@@ -298,7 +297,7 @@ def print_text_help():
     print("  /quit     -> exit")
     print("  Or just type any command as text!\n")
 
-# ── MAIN LOOP ─────────────────────────────────────────────────────────────────
+
 def main():
     print_banner()
     print_status()
