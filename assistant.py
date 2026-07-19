@@ -20,13 +20,13 @@ try:
 except ImportError:
     TTS_AVAILABLE = False
 
-
+#assinging the name 
 ASSISTANT_NAME = "Jarvis"
 WAKE_WORDS     = ["jarvis", "hey jarvis", "ok jarvis"]
 
 SEP  = "=" * 54
 LINE = "-" * 54
-
+# storing jokes (many more jokes can be added to this field too)
 JOKES = [
     "Why do programmers prefer dark mode? Because light attracts bugs!",
     "Why did the programmer quit his job? Because he didn't get arrays!",
