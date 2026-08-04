@@ -1,4 +1,4 @@
-
+#it works on a voice basis the voices should should be clear and uniterupted
 import os
 import sys
 import datetime
@@ -20,7 +20,6 @@ try:
 except ImportError:
     TTS_AVAILABLE = False
 
-#assinging the name 
 ASSISTANT_NAME = "Jarvis"
 WAKE_WORDS     = ["jarvis", "hey jarvis", "ok jarvis"]
 
